@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | SCSVMV Chatbot</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: #fff;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+      padding: 18px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    header .btn {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 8px;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+
+    header .btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.05);
+    }
+
+    .dashboard {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+      transition: 0.3s;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: #ccc;
+    }
+
+    .card h2 {
+      margin: 10px 0 0;
+      font-size: 2.4rem;
+      color: #00d2ff;
+    }
+
+    .add-btn {
+      background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+      border: none;
+      padding: 14px 22px;
+      color: #fff;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      width: fit-content;
+      align-self: center;
+      transition: 0.3s;
+    }
+
+    .add-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #3a7bd5, #00d2ff);
+    }
+
+    /* ===== Modal (Shared) ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 35px 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(15px);
+      width: 90%;
+      max-width: 750px;
+      position: relative;
+      animation: slideUp 0.4s ease;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .close:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Student List Cards */
+    .student-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .student-card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      transition: 0.3s;
+    }
+
+    .student-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .student-card h4 {
+      margin: 5px 0;
+      color: #00d2ff;
+    }
+
+    .student-card p {
+      margin: 2px 0;
+      color: #ddd;
+      font-size: 0.9rem;
+    }
+
+    .form-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form-group input {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    .submit-btn {
+      background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(90deg, #3a7bd5, #00d2ff);
+      transform: scale(1.05);
+    }
+
+    .success, .error {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .success { color: #00ff99; }
+    .error { color: #ff4d4d; }
+
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes slideUp { from {transform: translateY(20px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+  </style>
+</head>
+<body>
+  <header>
+    <div>🧭 Admin Dashboard - SCSVMV Chatbot</div>
+    <div>
+      <a href="/admin_logout" class="btn">Logout</a>
+      <a href="/" class="btn">Home</a>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <div class="stats">
+      <div class="card" onclick="openStudentList()">
+        <h3>Total Students</h3>
+        <h2 id="count1">{{ total_students }}</h2>
+      </div>
+      <div class="card">
+        <h3>Total Chats</h3>
+        <h2 id="count2">{{ total_chats }}</h2>
+      </div>
+      <div class="card">
+        <h3>Active Users</h3>
+        <h2 id="count3">{{ active_users }}</h2>
+      </div>
+      <div class="card">
+        <h3>Today's Chats</h3>
+        <h2 id="count4">{{ today_chats }}</h2>
+      </div>
+    </div>
+
+    <button class="add-btn" onclick="openAddModal()">➕ Add Student</button>
+  </div>
+
+  <!-- 🧾 Student List Modal -->
+  <div class="modal" id="studentListModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeStudentList()">✖</span>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>👩‍🎓 Registered Students</h2>
+        <a href="/download_students_pdf" 
+           style="background:linear-gradient(90deg, #00d2ff, #3a7bd5);
+                  padding:10px 16px;
+                  border-radius:8px;
+                  color:white;
+                  text-decoration:none;
+                  font-size:0.9rem;
+                  transition:0.3s;">⬇️ Download PDF</a>
+      </div>
+
+      <div class="student-list">
+        {% for s in students %}
+        <div class="student-card">
+          <h4>{{ s[1] }} ({{ s[2] }})</h4>
+          <p>📘 Course: {{ s[3] }}</p>
+          <p>🏛 Department: {{ s[4] }}</p>
+          <p>🎂 DOB: {{ s[6] }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ➕ Add Student Modal -->
+  <div class="modal" id="addStudentModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeAddModal()">✖</span>
+      <h2>Add New Student</h2>
+
+      {% if success %}<p class="success">{{ success }}</p>{% endif %}
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+      <form method="POST">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Full Name" required>
+          <input type="text" name="regno" placeholder="Register Number" required>
+          <input type="text" name="course" placeholder="Course" required>
+          <input type="text" name="department" placeholder="Department" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <input type="text" name="dob" placeholder="Date of Birth (YYYY-MM-DD)"
+                 onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" required>
+        </div>
+        <button type="submit" class="submit-btn">Add Student</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Counter Animation
+    const counters = document.querySelectorAll('h2[id^="count"]');
+    counters.forEach(counter => {
+      const target = +counter.textContent;
+      counter.textContent = "0";
+      const update = () => {
+        const value = +counter.textContent;
+        const increment = target / 40;
+        if (value < target) {
+          counter.textContent = Math.ceil(value + increment);
+          setTimeout(update, 20);
+        } else counter.textContent = target;
+      };
+      update();
+    });
+
+    // Modal Controls
+    const studentModal = document.getElementById('studentListModal');
+    const addModal = document.getElementById('addStudentModal');
+    function openStudentList() { studentModal.style.display = 'flex'; }
+    function closeStudentList() { studentModal.style.display = 'none'; }
+    function openAddModal() { addModal.style.display = 'flex'; }
+    function closeAddModal() { addModal.style.display = 'none'; }
+    window.onclick = (e) => {
+      if (e.target === studentModal) closeStudentList();
+      if (e.target === addModal) closeAddModal();
+    };
+  </script>
+</body>
+</html>

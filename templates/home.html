@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCSVMV University Chatbot</title>
+
+  <style>
+    /* 🌈 General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #007bff, #6f42c1);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* 🌟 Glassmorphic Container */
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 40px 60px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease-in-out;
+      width: 90%;
+      max-width: 500px;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .container:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ✨ Header Text */
+    h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    /* 🎓 Buttons */
+    button {
+      background: linear-gradient(90deg, #28a745, #20c997);
+      border: none;
+      color: #fff;
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      width: 70%;
+      max-width: 250px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    button:nth-child(3) {
+      background: linear-gradient(90deg, #007bff, #6610f2);
+    }
+
+    button:nth-child(4) {
+      background: linear-gradient(90deg, #fd7e14, #dc3545);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* 🌀 Footer */
+    footer {
+      position: absolute;
+      bottom: 20px;
+      text-align: center;
+      width: 100%;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* 🌟 Animation */
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 📱 Responsive Design */
+    @media (max-width: 600px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      button {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🎓 SCSVMV University Chatbot</h1>
+    <p>Welcome! Please select your role to continue:</p>
+
+    <button onclick="window.location.href='/login'">👨‍🎓 Student</button><br>
+    <button onclick="window.location.href='/chat'">💬 Guest / Other</button><br>
+    <button onclick="window.location.href='/admin'">🧑‍💼 Admin</button>
+  </div>
+
+  <footer>
+    <p>© 2025 <a href="#">SCSVMV University</a>. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
